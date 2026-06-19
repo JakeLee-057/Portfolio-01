@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio cá nhân của Le Duc Duong - Unity Developer chuyên phát triển gameplay systems, mobile games, UI và tối ưu hiệu năng Unity." />
+  <title>Le Duc Duong | Unity Developer Portfolio</title>
+
+  <!-- Google Fonts: Inter cho body, Poppins cho heading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome cho icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    /* =========================
+       1. BIẾN MÀU & RESET CƠ BẢN
+       ========================= */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #eef6ff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1e3a8a;
+      --accent: #f97316;
+      --accent-soft: rgba(249, 115, 22, 0.12);
+      --border: rgba(15, 23, 42, 0.1);
+      --shadow: 0 24px 70px rgba(15, 23, 42, 0.12);
+      --shadow-soft: 0 16px 45px rgba(15, 23, 42, 0.08);
+      --radius: 24px;
+      --container: 1160px;
+      --header-height: 76px;
+    }
+
+    body.dark-mode {
+      --bg: #07111f;
+      --surface: #101b2d;
+      --surface-soft: #12233d;
+      --text: #e5edf8;
+      --muted: #9fb0c7;
+      --primary: #60a5fa;
+      --primary-dark: #93c5fd;
+      --accent: #fb923c;
+      --accent-soft: rgba(251, 146, 60, 0.14);
+      --border: rgba(226, 232, 240, 0.11);
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+      --shadow-soft: 0 16px 45px rgba(0, 0, 0, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--bg);
+      background: linear-gradient(color-mix(in srgb, var(--bg) 76%, transparent), color-mix(in srgb, var(--bg) 76%, transparent)), url('MacBook_Pro_16__-_2.png') no-repeat center center fixed;
+      background-size: cover;
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--container));
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 96px 0;
+      scroll-margin-top: 92px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: "Poppins", sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+
+    .section-heading {
+      text-align: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 22px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      box-shadow: 0 14px 32px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-accent {
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), #fb6b2b);
+      box-shadow: 0 14px 32px rgba(249, 115, 22, 0.24);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================
+       2. HEADER / NAVIGATION
+       ========================= */
+    .header {
+      position: fixed;
+      inset: 0 0 auto;
+      height: var(--header-height);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .header.scrolled {
+      background: color-mix(in srgb, var(--surface) 15%, transparent);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Poppins", sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      font-size: 1.16rem;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.22);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -8px;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-toggle,
+    .lang-toggle,
+    .menu-toggle {
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .theme-toggle,
+    .menu-toggle {
+      width: 44px;
+      display: grid;
+      place-items: center;
+    }
+
+    .lang-toggle {
+      padding: 0 12px;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    .theme-toggle:hover,
+    .lang-toggle:hover,
+    .menu-toggle:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .lang-flag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 14px;
+      overflow: hidden;
+      border-radius: 2px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    }
+
+    .lang-flag svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* =========================
+       3. HERO SECTION
+       ========================= */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 132px 0 88px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.18), transparent 34%),
+        radial-gradient(circle at 86% 18%, rgba(249, 115, 22, 0.18), transparent 30%);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.5;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at center, #000 0%, transparent 68%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      align-items: center;
+      gap: 66px;
+      animation: fadeInUp 0.9s ease both;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 460px;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-screens {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-screen {
+      position: absolute;
+      width: 270px;
+      aspect-ratio: 16 / 10.4;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+      box-shadow: 0 28px 80px rgba(15, 23, 42, 0.22);
+      opacity: 0.22;
+      filter: blur(1.1px) saturate(1.08);
+      transition: opacity 0.25s ease, filter 0.25s ease;
+    }
+
+    .hero-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.25), rgba(249, 115, 22, 0.16));
+    }
+
+    .hero-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .screen-1 {
+      left: -28px;
+      top: 30px;
+      transform: rotate(-9deg);
+    }
+
+    .screen-2 {
+      right: -18px;
+      top: 58px;
+      transform: rotate(8deg);
+    }
+
+    .screen-3 {
+      left: 18%;
+      bottom: 24px;
+      width: 300px;
+      transform: rotate(-2deg);
+      opacity: 0.17;
+    }
+
+    .avatar-ring {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 390px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      padding: 12px;
+      background: conic-gradient(from 140deg, var(--primary), var(--accent), var(--primary));
+      box-shadow: var(--shadow);
+    }
+
+    .avatar-ring::before {
+      content: "";
+      position: absolute;
+      inset: -24px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      animation: rotateSlow 18s linear infinite;
+    }
+
+    .avatar-ring img {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 8px solid var(--surface);
+    }
+
+    .floating-card {
+      position: absolute;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 174px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(16px);
+      animation: floatY 4s ease-in-out infinite;
+    }
+
+    .floating-card i {
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+
+    .floating-card strong {
+      display: block;
+      line-height: 1.1;
+    }
+
+    .floating-card span {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .floating-card.card-1 {
+      left: 0;
+      top: 68px;
+    }
+
+    .floating-card.card-2 {
+      right: 0;
+      bottom: 70px;
+      animation-delay: 0.8s;
+    }
+
+    .hero-content .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: "Poppins", sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5.7rem);
+      line-height: 0.98;
+      letter-spacing: -0.075em;
+      margin-bottom: 24px;
+    }
+
+    .hero-title span {
+      display: block;
+      color: var(--primary);
+    }
+
+    .hero-text {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 1.12rem;
+      margin-bottom: 34px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-meta i {
+      color: var(--accent);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    @keyframes rotateSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    /* =========================
+       4. ABOUT ME
+       ========================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 34px;
+    }
+
+    .about-card {
+      position: relative;
+      padding: 34px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .about-card::after {
+      content: "";
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      right: -90px;
+      top: -90px;
+      border-radius: 50%;
+      background: rgba(37, 99, 235, 0.1);
+    }
+
+    .about-card h3 {
+      font-family: "Poppins", sans-serif;
+      font-size: 1.55rem;
+      margin-bottom: 16px;
+    }
+
+    .about-card p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .about-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .about-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: var(--muted);
+    }
+
+    .about-list i {
+      margin-top: 5px;
+      color: var(--accent);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .stat-card {
+      padding: 30px 22px;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, var(--surface), var(--surface-soft));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+
+    .stat-number {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      font-family: "Poppins", sans-serif;
+      font-size: 2.8rem;
+      line-height: 1;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .stat-number .suffix {
+      color: var(--accent);
+      font-size: 1.45rem;
+      margin-left: 2px;
+    }
+
+    .stat-card p {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    /* =========================
+       5. SKILLS
+       ========================= */
+    .skills {
+      background: linear-gradient(180deg, transparent, var(--surface-soft), transparent);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .skill-card {
+      position: relative;
+      padding: 28px;
+      min-height: 218px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      overflow: hidden;
+    }
+
+    .skill-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -35px -35px auto;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      transform: scale(0.6);
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-9px);
+      border-color: color-mix(in srgb, var(--primary) 46%, var(--border));
+      background: linear-gradient(180deg, var(--surface), var(--surface-soft));
+    }
+
+    .skill-card:hover::after {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .skill-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      font-size: 1.35rem;
+      margin-bottom: 22px;
+    }
+
+    .skill-card h3 {
+      font-family: "Poppins", sans-serif;
+      font-size: 1.18rem;
+      margin-bottom: 10px;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =========================
+       6. PROJECTS
+       ========================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-9px);
+      box-shadow: var(--shadow);
+    }
+
+    .project-thumb {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: var(--surface-soft);
+    }
+
+    .project-thumb.team-media {
+      aspect-ratio: unset;
+      height: auto;
+    }
+
+    .project-thumb.team-media img {
+      height: auto;
+      object-fit: contain;
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(15, 23, 42, 0.58);
+      color: #fff;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .project-card:hover .project-thumb img {
+      transform: scale(1.09);
+    }
+
+    .project-card:hover .project-overlay {
+      opacity: 1;
+    }
+
+    .project-body {
+      padding: 24px;
+    }
+
+    .project-body h3 {
+      font-family: "Poppins", sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .project-body p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      display: inline-flex;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .platform {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .project-meta {
+      display: grid;
+      gap: 6px;
+      margin: 14px 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .project-meta span {
+      display: block;
+    }
+
+    .project-meta b {
+      color: var(--text);
+    }
+
+    .btn-ghost {
+      color: var(--primary);
+      background: transparent;
+      border: 1px solid var(--primary);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-soft);
+    }
+
+    .team-projects-grid,
+    .projects-grid-two {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+
+
+    /* =========================
+       6B. WORK EXPERIENCE: Không dùng thumbnail
+       ========================= */
+    .experience-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .experience-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 28px;
+      padding: 32px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .experience-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: linear-gradient(180deg, var(--primary), var(--accent));
+    }
+
+    .experience-card:hover {
+      transform: translateY(-7px);
+      border-color: color-mix(in srgb, var(--primary) 42%, var(--border));
+      box-shadow: var(--shadow);
+    }
+
+    .experience-time {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .experience-time .period {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.86rem;
+    }
+
+    .experience-time .type {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary);
+      font-size: 0.92rem;
+    }
+
+    .experience-content h3 {
+      font-family: "Poppins", sans-serif;
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+
+    .experience-content .role {
+      color: var(--primary);
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .experience-content p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .experience-list {
+      display: grid;
+      gap: 10px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .experience-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .experience-list i {
+      color: var(--accent);
+      margin-top: 6px;
+    }
+
+    .experience-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .experience-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    /* =========================
+       8. CONTACT
+       ========================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 34px;
+      align-items: stretch;
+    }
+
+    .contact-info,
+    .contact-form {
+      padding: 34px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .contact-info h3,
+    .contact-form h3 {
+      font-family: "Poppins", sans-serif;
+      font-size: 1.45rem;
+      margin-bottom: 18px;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .contact-item i {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 14px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .social-links a {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .social-links a:hover {
+      transform: translateY(-4px);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 8px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 14px 15px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .form-status {
+      min-height: 24px;
+      margin-top: 16px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .contact-form .btn {
+      margin-top: 24px;
+    }
+
+    /* =========================
+       9. FOOTER
+       ========================= */
+    .footer {
+      padding: 34px 0;
+      background: #07111f;
+      color: #dbeafe;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer a {
+      color: #fff;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 16px;
+      font-size: 1.1rem;
+    }
+
+    /* =========================
+       10. RESPONSIVE
+       ========================= */
+    @media (max-width: 1024px) {
+      .hero-screen {
+        width: 240px;
+      }
+
+      .screen-3 {
+        width: 260px;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        order: 2;
+        min-height: 390px;
+      }
+
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+    }
+
+    @media (max-width: 820px) {
+      .menu-toggle {
+        display: grid;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: var(--header-height);
+        left: 20px;
+        right: 20px;
+        display: grid;
+        gap: 10px;
+        padding: 18px;
+        border-radius: 22px;
+        background: color-mix(in srgb, var(--surface) 80%, transparent);
+        backdrop-filter: blur(16px);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        transform: translateY(-18px);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.25s ease, opacity 0.25s ease;
+      }
+
+      .nav-links.open {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .nav-links a {
+        padding: 10px 12px;
+      }
+
+      .hero {
+        padding-top: 116px;
+      }
+
+      .stats-grid,
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .experience-card {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(100% - 28px, var(--container));
+      }
+
+      section {
+        padding: 72px 0;
+      }
+
+      .hero-title {
+        font-size: clamp(2.45rem, 15vw, 3.4rem);
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+      }
+
+      .floating-card,
+      .hero-screens {
+        display: none;
+      }
+
+      .hero-visual {
+        min-height: auto;
+      }
+
+      .avatar-ring {
+        width: min(100%, 300px);
+      }
+
+      .contact-info,
+      .contact-form,
+      .about-card,
+      .skill-card {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================
+       HEADER: Menu điều hướng + Dark mode
+       ========================= -->
+  <header class="header" id="header">
+    <div class="container nav">
+      <a href="#home" class="logo" aria-label="Go to home">
+        <span class="logo-mark"><i class="fa-brands fa-unity"></i></span>
+        <span>Game Developer</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home" data-translate="nav-home">Home</a>
+        <a href="#about" data-translate="nav-about">About</a>
+        <a href="#team-projects" data-translate="nav-team-projects">Team Projects</a>
+        <a href="#projects" data-translate="nav-projects">Projects</a>
+        <a href="#skills" data-translate="nav-skills">Skills</a>
+        <a href="#experience" data-translate="nav-experience">Experience</a>
+        <a href="#contact" data-translate="nav-contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
+          <span class="lang-flag" id="langFlag"></span>
+          <span class="lang-text" id="langText">VI</span>
+        </button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================
+         HERO SECTION: Ảnh đại diện + CTA
+         ========================= -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-visual" aria-hidden="true">
+          <!-- 3 ảnh trong file zip được dùng làm background theme dạng floating screenshots -->
+          <div class="hero-screens">
+            <div class="hero-screen screen-1"><img src="MacBook_Pro_16__-_1.png" alt="Desktop Design 1" /></div>
+            <div class="hero-screen screen-2"><img src="MacBook_Pro_16__-_2.png" alt="Desktop Design 2" /></div>
+            <div class="hero-screen screen-3"><img src="MacBook_Pro_16__-_3.png" alt="Desktop Design 3" /></div></div>
+          <div class="avatar-ring">
+            <!-- Đổi ảnh đại diện tại đây nếu cần -->
+            <img src="avatar.png" alt="Le Duc Duong avatar" />
+          </div>
+          <div class="floating-card card-1">
+            <i class="fa-brands fa-unity"></i>
+            <div>
+              <strong>Unity 2D/3D</strong>
+              <span data-translate="hero-float1">Gameplay Systems</span>
+            </div>
+          </div>
+          <div class="floating-card card-2">
+            <i class="fa-solid fa-code-branch"></i>
+            <div>
+              <strong data-translate="hero-float2-title">Clean Code</strong>
+              <span>OOP / SOLID / Git</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-content">
+          <div class="eyebrow"><i class="fa-solid fa-bolt"></i> <span data-translate="hero-eyebrow">Available for Unity freelance projects</span></div>
+          <h1 class="hero-title" data-translate="hero-title">Le Duc <span>Duong</span></h1>
+          <p class="hero-text" data-translate="hero-text">
+            Unity Developer focused on building maintainable gameplay systems, mobile game features, UI implementation, AI FSM and performance optimization for polished player experiences.
+          </p>
+          <div class="hero-buttons">
+            <a href="#experience" class="btn btn-primary"><i class="fa-solid fa-briefcase"></i> <span data-translate="hero-btn-exp">View Experience</span></a>
+            <a href="#contact" class="btn btn-secondary"><i class="fa-solid fa-paper-plane"></i> <span data-translate="hero-btn-contact">Contact Me</span></a>
+          </div>
+          <div class="hero-meta">
+            <span><i class="fa-solid fa-location-dot"></i> <span data-translate="hero-loc">Cau Giay, Ha Noi</span></span>
+            <span><i class="fa-solid fa-envelope"></i> leducduong0507@gmail.com</span>
+            <span><i class="fa-solid fa-phone"></i> 0965987433</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         ABOUT ME: Giới thiệu + thống kê
+         ========================= -->
+    <section id="about" class="about">
+      <div class="container about-grid">
+        <div class="about-card reveal">
+          <span class="section-kicker"><i class="fa-solid fa-user-astronaut"></i> <span data-translate="about-kicker">About me</span></span>
+          <h2 class="section-title" data-translate="about-title">Unity developer who turns gameplay ideas into playable, scalable products.</h2>
+          <p data-translate="about-p1">
+            I am a Unity Developer with hands-on experience developing gameplay systems, player mechanics, enemy AI, mobile UI and optimization workflows for Unity projects.
+          </p>
+          <p data-translate="about-p2">
+            My goal is to collaborate with clients and teams on diverse Unity projects, deliver clean and maintainable game solutions, and continuously improve technical and problem-solving skills while building long-term, reliable partnerships.
+          </p>
+          <ul class="about-list">
+            <li><i class="fa-solid fa-check"></i><span data-translate="about-l1">Experienced with Unity 2D/3D, C#, OOP, SOLID and common design patterns.</span></li>
+            <li><i class="fa-solid fa-check"></i><span data-translate="about-l2">Worked on mobile game genres such as puzzle, shooting, strategy and 2D platformer.</span></li>
+            <li><i class="fa-solid fa-check"></i><span data-translate="about-l3">Comfortable with Git, SourceTree, Agile workflow and team-based production.</span></li>
+          </ul>
+        </div>
+
+        <div class="stats-grid reveal">
+          <div class="stat-card">
+            <div class="stat-number"><span class="counter" data-target="2">0</span><span class="suffix">+</span></div>
+            <p data-translate="about-stat1">Years of Unity experience</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number"><span class="counter" data-target="6">0</span><span class="suffix">+</span></div>
+            <p data-translate="about-stat2">Game projects & prototypes</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number"><span class="counter" data-target="4">0</span><span class="suffix">+</span></div>
+            <p data-translate="about-stat3">Core game genres</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         TEAM PROJECTS: Dự án Team
+         ========================= -->
+    <section id="team-projects" class="projects-section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker"><i class="fa-solid fa-users"></i> <span data-translate="team-kicker">Team Projects</span></span>
+          <h2 class="section-title" data-translate="team-title">Collaborative Team Projects</h2>
+          <p class="section-desc" data-translate="team-desc">Mobile game projects developed as part of a collaborative development team.</p>
+        </div>
+
+        <div class="projects-grid team-projects-grid">
+          <article class="project-card reveal">
+            <div class="project-thumb team-media">
+              <img src="bus-sort.png" alt="Bus Sort" />
+              <div class="project-overlay"><i class="fa-solid fa-play"></i></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <h3>Bus Sort</h3>
+                <span class="platform"><i class="fa-brands fa-unity"></i> Unity</span>
+              </div>
+              <p data-translate="team-proj1-desc">A color-sorting puzzle game where players arrange passengers onto the correct colored buses.</p>
+              <div class="project-meta">
+                <span data-translate="team-proj1-role"><b>Role:</b> Developer</span>
+              </div>
+              <div class="tags">
+                <span class="tag">Unity</span>
+                <span class="tag">Itch.io</span>
+              </div>
+              <a class="btn btn-ghost" href="https://dream-makers.itch.io/bus-sort" target="_blank" rel="noopener">
+                <i class="fa-solid fa-play"></i> <span data-translate="btn-play">Play</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-thumb team-media">
+              <img src="super-league.png" alt="Super League" />
+              <div class="project-overlay"><i class="fa-solid fa-play"></i></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <h3>Super League</h3>
+                <span class="platform"><i class="fa-brands fa-unity"></i> Unity</span>
+              </div>
+              <p data-translate="team-proj2-desc">A soccer management and simulator game where players manage formations and compete in league tournaments.</p>
+              <div class="project-meta">
+                <span data-translate="team-proj2-role"><b>Role:</b> Developer</span>
+              </div>
+              <div class="tags">
+                <span class="tag">Unity</span>
+                <span class="tag">Itch.io</span>
+              </div>
+              <a class="btn btn-ghost" href="https://dream-makers.itch.io/super-league" target="_blank" rel="noopener">
+                <i class="fa-solid fa-play"></i> <span data-translate="btn-play">Play</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         PROJECTS: Dự án nổi bật
+         ========================= -->
+    <section id="projects" class="projects-section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker"><i class="fa-solid fa-rocket"></i> <span data-translate="proj-kicker">Featured Projects</span></span>
+          <h2 class="section-title" data-translate="proj-title">Featured Mobile Games</h2>
+          <p class="section-desc" data-translate="proj-desc">Selected mobile game projects developed as Client Developer.</p>
+        </div>
+
+        <div class="projects-grid projects-grid-two">
+          <article class="project-card reveal">
+            <div class="project-thumb"><img src="Thumbnail/icon_twoplayer.png" alt="2 & 4 Player Games" /></div>
+            <div class="project-body">
+              <div class="project-top">
+                <h3>2 & 4 Player Games</h3>
+                <span class="platform"><i class="fa-brands fa-android"></i> Android</span>
+              </div>
+              <p data-translate="proj1-desc">A unique collection of games specifically designed to enjoy with friends on the same device or challenge artificial intelligence (AI) when playing alone.</p>
+              <div class="project-meta">
+                <span data-translate="proj1-role"><b>Role:</b> Team Leader</span>
+                <span data-translate="proj1-pub"><b>Published:</b> Google Play</span>
+              </div>
+              <div class="tags">
+                <span class="tag">Android</span>
+                <span class="tag">Unity</span>
+                <span class="tag">Multiplayer</span>
+              </div>
+              <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.bonbongame.two.player.games.with.friends&hl=vi" target="_blank" rel="noopener" data-translate="btn-details">View Details</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-thumb"><img src="Thumbnail/icon_stickman.png" alt="Stickman: 100+ Minigames" /></div>
+            <div class="project-body">
+              <div class="project-top">
+                <h3>Stickman: 100+ Minigames</h3>
+                <span class="platform"><i class="fa-solid fa-mobile-screen"></i> Android/iOS</span>
+              </div>
+              <p data-translate="proj2-desc">A collection of casual, hyper-casual, and hybrid-casual 2D/3D games designed for players age 7+.</p>
+              <div class="project-meta">
+                <span data-translate="proj2-role"><b>Role:</b> Sub Leader</span>
+                <span data-translate="proj2-pub"><b>Published:</b> Google Play / App Store</span>
+              </div>
+              <div class="tags">
+                <span class="tag">Android/iOS</span>
+                <span class="tag">2D/3D</span>
+                <span class="tag">Sub Leader</span>
+              </div>
+              <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.bonbongame.stickman.world.games&hl=vi" target="_blank" rel="noopener" data-translate="btn-details">View Details</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         SKILLS: Kỹ năng chuyên môn
+         ========================= -->
+    <section id="skills" class="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker"><i class="fa-solid fa-screwdriver-wrench"></i> <span data-translate="skills-kicker">Technical skills</span></span>
+          <h2 class="section-title" data-translate="skills-title">Specialized skills for Unity game development</h2>
+          <p class="section-desc" data-translate="skills-desc">A practical skill set covering gameplay, architecture, UI implementation, optimization and production workflow.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="skill-icon"><i class="fa-brands fa-unity"></i></div>
+            <h3>Unity 2D / 3D</h3>
+            <p data-translate="skill1-desc">Build gameplay features, physics interactions, mobile UI and polished game loops in Unity.</p>
+          </article>
+          <article class="skill-card reveal">
+            <div class="skill-icon"><i class="fa-solid fa-code"></i></div>
+            <h3 data-translate="skill2-title">C# Programming</h3>
+            <p data-translate="skill2-desc">Write clean C# code with OOP, SOLID principles and reusable gameplay components.</p>
+          </article>
+          <article class="skill-card reveal">
+            <div class="skill-icon"><i class="fa-solid fa-diagram-project"></i></div>
+            <h3 data-translate="skill3-title">Design Patterns</h3>
+            <p data-translate="skill3-desc">Apply Singleton, Observer, State Machine and Object Pooling where they fit the project.</p>
+          </article>
+          <article class="skill-card reveal">
+            <div class="skill-icon"><i class="fa-solid fa-robot"></i></div>
+            <h3>Gameplay AI FSM</h3>
+            <p data-translate="skill4-desc">Implement enemy AI, state behavior and gameplay logic for responsive player experiences.</p>
+          </article>
+          <article class="skill-card reveal">
+            <div class="skill-icon"><i class="fa-solid fa-gauge-high"></i></div>
+            <h3 data-translate="skill5-title">Mobile Optimization</h3>
+            <p data-translate="skill5-desc">Use Unity Profiler, GC optimization and pooling techniques to improve performance.</p>
+          </article>
+          <article class="skill-card reveal">
+            <div class="skill-icon"><i class="fa-solid fa-code-branch"></i></div>
+            <h3 data-translate="skill6-title">Git & Agile Workflow</h3>
+            <p data-translate="skill6-desc">Manage source code with Git, GitHub, SourceTree and task-based production planning.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         WORK EXPERIENCE: Kinh nghiệm làm việc, không dùng thumbnail
+         ========================= -->
+    <section id="experience" class="experience">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker"><i class="fa-solid fa-briefcase"></i> <span data-translate="exp-kicker">Work Experience</span></span>
+          <h2 class="section-title" data-translate="exp-title">Professional experience & selected work</h2>
+          <p class="section-desc" data-translate="exp-desc">A focused overview of my Unity development experience, responsibilities, game genres and personal projects from my CV.</p>
+        </div>
+
+        <div class="experience-grid">
+          <article class="experience-card reveal">
+            <div class="experience-time">
+              <span class="period"><i class="fa-solid fa-calendar-days"></i> <span data-translate="exp1-time">2024 - Present</span></span>
+              <span class="type"><i class="fa-solid fa-building"></i> <span data-translate="exp1-type">Company Experience</span></span>
+            </div>
+            <div class="experience-content">
+              <h3>BonBonGame</h3>
+              <div class="role" data-translate="exp-role-dev">Unity Developer</div>
+              <p data-translate="exp1-desc">
+                Developed gameplay systems and mobile game features using Unity and C#, working closely with designers and artists to turn game ideas into playable, optimized products.
+              </p>
+              <ul class="experience-list">
+                <li><i class="fa-solid fa-check"></i><span data-translate="exp1-l1">Built gameplay systems, player mechanics, enemy AI and in-game UI for mobile games.</span></li>
+                <li><i class="fa-solid fa-check"></i><span data-translate="exp1-l2">Optimized performance with object pooling, Unity Profiler and mobile optimization workflows.</span></li>
+                <li><i class="fa-solid fa-check"></i><span data-translate="exp1-l3">Maintained clean, scalable code following OOP, SOLID principles and practical design patterns.</span></li>
+                <li><i class="fa-solid fa-check"></i><span data-translate="exp1-l4">Used Git version control and team collaboration workflow during production.</span></li>
+              </ul>
+              <div class="tags">
+                <span class="tag" data-translate="tag-puzzle">Puzzle</span><span class="tag" data-translate="tag-shooting">Shooting</span><span class="tag" data-translate="tag-strategy">Strategy</span><span class="tag">Unity</span><span class="tag">C#</span>
+              </div>
+              <div class="experience-links">
+                <a href="https://play.google.com/store/apps/details?id=com.bonbongame.stickman.world.games" target="_blank" rel="noopener">Google Play <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="https://drive.google.com/file/d/1QvBeeOVpwnoqFL0CBocKJRDQpsUZSZi9" target="_blank" rel="noopener"><span data-translate="link-apk-feat">Featured APK</span> <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="experience-card reveal">
+            <div class="experience-time">
+              <span class="period"><i class="fa-solid fa-calendar-days"></i> 02/2026</span>
+              <span class="type"><i class="fa-solid fa-user-gear"></i> <span data-translate="exp-type-personal">Personal Project</span></span>
+            </div>
+            <div class="experience-content">
+              <h3>Block Puzzle</h3>
+              <div class="role" data-translate="exp-role-both">Unity Developer, Game Designer</div>
+              <p data-translate="exp2-desc">
+                A puzzle game inspired by classic block puzzle experiences. The gameplay focuses on strategic block placement instead of fast reactions.
+              </p>
+              <ul class="experience-list">
+                <li><i class="fa-solid fa-check"></i><span data-translate="exp2-l1">Designed a fixed-grid puzzle loop where players complete rows or columns to clear space.</span></li>
+                <li><i class="fa-solid fa-check"></i><span data-translate="exp2-l2">Implemented gameplay logic with Unity 2D, Unity UI, C# and Singleton Pattern.</span></li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Unity 2D</span><span class="tag">Unity UI</span><span class="tag">C#</span><span class="tag">Singleton</span>
+              </div>
+              <div class="experience-links">
+                <a href="https://drive.google.com/file/d/17-CSMzzond6xLRZ2GIj0Jjyt17oUN5k_" target="_blank" rel="noopener"><span data-translate="link-apk">APK file</span> <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="experience-card reveal">
+            <div class="experience-time">
+              <span class="period"><i class="fa-solid fa-calendar-days"></i> 04/2024 - 05/2024</span>
+              <span class="type"><i class="fa-solid fa-user-gear"></i> <span data-translate="exp-type-personal">Personal Project</span></span>
+            </div>
+            <div class="experience-content">
+              <h3>Super Bob Run</h3>
+              <div class="role" data-translate="exp-role-both">Unity Developer, Game Designer</div>
+              <p data-translate="exp3-desc">
+                A 2D platformer inspired by classic childhood games, reimagined with fresh mechanics and modern visual effects for a nostalgic but renewed experience.
+              </p>
+              <ul class="experience-list">
+                <li><i class="fa-solid fa-check"></i><span data-translate="exp3-l1">Built core 2D platformer mechanics with Unity 2D, Animation System and Particle System.</span></li>
+                <li><i class="fa-solid fa-check"></i><span data-translate="exp3-l2">Used Singleton Pattern, Object Pooling and Observer Pattern for gameplay architecture.</span></li>
+              </ul>
+              <div class="tags">
+                <span class="tag" data-translate="tag-platformer">2D Platformer</span><span class="tag">Object Pooling</span><span class="tag">Observer</span><span class="tag" data-translate="tag-particles">Particles</span>
+              </div>
+              <div class="experience-links">
+                <a href="https://github.com/Newt0507/SuperBobRun.git" target="_blank" rel="noopener">GitHub <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="https://youtu.be/oeCTstoQnCQ" target="_blank" rel="noopener"><span data-translate="link-demo">Gameplay Demo</span> <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="experience-card reveal">
+            <div class="experience-time">
+              <span class="period"><i class="fa-solid fa-calendar-days"></i> 03/2024 - 04/2024</span>
+              <span class="type"><i class="fa-solid fa-user-gear"></i> <span data-translate="exp-type-personal">Personal Project</span></span>
+            </div>
+            <div class="experience-content">
+              <h3>Guess The Country</h3>
+              <div class="role" data-translate="exp-role-both">Unity Developer, Game Designer</div>
+              <p data-translate="exp4-desc">
+                A flags quiz game where players identify national flags of 100 countries with progressively increasing difficulty.
+              </p>
+              <ul class="experience-list">
+                <li><i class="fa-solid fa-check"></i><span data-translate="exp4-l1">Created quiz gameplay flow, answer validation and difficulty progression.</span></li>
+                <li><i class="fa-solid fa-check"></i><span data-translate="exp4-l2">Implemented UI, animation and effects using Unity 2D, Animation System and Particle System.</span></li>
+              </ul>
+              <div class="tags">
+                <span class="tag" data-translate="tag-flagsquiz">Flags Quiz</span><span class="tag">Unity 2D</span><span class="tag" data-translate="tag-animation">Animation</span><span class="tag">C#</span>
+              </div>
+              <div class="experience-links">
+                <a href="https://github.com/Newt0507/GuessTheCountry.git" target="_blank" rel="noopener">GitHub <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="https://youtu.be/AQxYibLPK6Q" target="_blank" rel="noopener"><span data-translate="link-demo">Gameplay Demo</span> <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         CONTACT: Thông tin liên hệ + form demo
+         ========================= -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker"><i class="fa-solid fa-paper-plane"></i> <span data-translate="contact-kicker">Contact</span></span>
+          <h2 class="section-title" data-translate="contact-title">Let's build your next Unity project</h2>
+          <p class="section-desc" data-translate="contact-desc">Send me your project details, gameplay idea or optimization issue. I will review and respond as soon as possible.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <h3 data-translate="contact-info-title">Contact information</h3>
+            <p data-translate="contact-info-desc">Open to Unity freelance work, collaboration and game development opportunities.</p>
+            <div class="contact-list">
+              <a class="contact-item" href="mailto:leducduong0507@gmail.com"><i class="fa-solid fa-envelope"></i><span>leducduong0507@gmail.com</span></a>
+              <a class="contact-item" href="tel:0965987433"><i class="fa-solid fa-phone"></i><span>0965987433</span></a>
+              <div class="contact-item"><i class="fa-solid fa-location-dot"></i><span data-translate="contact-loc">Cau Giay, Ha Noi, Vietnam</span></div>
+              <a class="contact-item" href="https://github.com/JakeLee-057" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i><span>github.com/JakeLee-057</span></a>
+            </div>
+            <div class="social-links" aria-label="Social links">
+              <a href="https://github.com/JakeLee-057" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+              <a href="https://github.com/Newt0507/SuperBobRun.git" target="_blank" rel="noopener" aria-label="Project GitHub"><i class="fa-solid fa-code"></i></a>
+              <a href="https://youtu.be/oeCTstoQnCQ" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+              <a href="mailto:leducduong0507@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm">
+            <h3 data-translate="contact-form-title">Send a message</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="name" data-translate="form-name">Full name</label>
+                <input id="name" name="name" type="text" placeholder="Your name" data-translate-placeholder="form-name-ph" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="your@email.com" data-translate-placeholder="form-email-ph" required />
+              </div>
+              <div class="form-group full">
+                <label for="phone" data-translate="form-phone">Phone number</label>
+                <input id="phone" name="phone" type="tel" placeholder="Your phone number" data-translate-placeholder="form-phone-ph" />
+              </div>
+              <div class="form-group full">
+                <label for="message" data-translate="form-message">Message</label>
+                <textarea id="message" name="message" placeholder="Tell me about your Unity project..." data-translate-placeholder="form-message-ph" required></textarea>
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> <span data-translate="form-btn">Send message</span></button>
+            <p class="form-status" id="formStatus" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================
+       FOOTER
+       ========================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Le Duc Duong. <span data-translate="footer-rights">All rights reserved.</span></p>
+      <div class="footer-social">
+        <a href="https://github.com/JakeLee-057" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://youtu.be/oeCTstoQnCQ" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="mailto:leducduong0507@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================
+       1. Sticky header khi cuộn
+       ========================= */
+    const header = document.getElementById('header');
+    const navLinks = document.getElementById('navLinks');
+    const menuToggle = document.getElementById('menuToggle');
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = themeToggle.querySelector('i');
+
+    function updateHeader() {
+      header.classList.toggle('scrolled', window.scrollY > 24);
+    }
+
+    updateHeader();
+    window.addEventListener('scroll', updateHeader);
+
+    /* =========================
+       2. Menu mobile
+       ========================= */
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      const isOpen = navLinks.classList.contains('open');
+      menuToggle.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+
+    /* =========================
+       3. Dark mode lưu vào localStorage
+       ========================= */
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      document.body.classList.add('dark-mode');
+      themeIcon.className = 'fa-solid fa-sun';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      themeIcon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    });
+
+    /* =========================
+       3B. Language switching (Đa ngôn ngữ)
+       ========================= */
+    const translations = {
+      en: {
+        "title": "Le Duc Duong | Unity Developer Portfolio",
+        "description": "Portfolio cá nhân của Le Duc Duong - Unity Developer chuyên phát triển gameplay systems, mobile games, UI và tối ưu hiệu năng Unity.",
+        "nav-home": "Home",
+        "nav-about": "About",
+        "nav-team-projects": "Team Projects",
+        "nav-projects": "Projects",
+        "nav-skills": "Skills",
+        "nav-experience": "Experience",
+        "nav-contact": "Contact",
+        "hero-float1": "Gameplay Systems",
+        "hero-float2-title": "Clean Code",
+        "hero-eyebrow": "Available for Unity freelance projects",
+        "hero-title": "Le Duc <span>Duong</span>",
+        "hero-text": "Unity Developer focused on building maintainable gameplay systems, mobile game features, UI implementation, AI FSM and performance optimization for polished player experiences.",
+        "hero-btn-exp": "View Experience",
+        "hero-btn-contact": "Contact Me",
+        "hero-loc": "Cau Giay, Ha Noi",
+        "about-kicker": "About me",
+        "about-title": "Unity developer who turns gameplay ideas into playable, scalable products.",
+        "about-p1": "I am a Unity Developer with hands-on experience developing gameplay systems, player mechanics, enemy AI, mobile UI and optimization workflows for Unity projects.",
+        "about-p2": "My goal is to collaborate with clients and teams on diverse Unity projects, deliver clean and maintainable game solutions, and continuously improve technical and problem-solving skills while building long-term, reliable partnerships.",
+        "about-l1": "Experienced with Unity 2D/3D, C#, OOP, SOLID and common design patterns.",
+        "about-l2": "Worked on mobile game genres such as puzzle, shooting, strategy and 2D platformer.",
+        "about-l3": "Comfortable with Git, SourceTree, Agile workflow and team-based production.",
+        "about-stat1": "Years of Unity experience",
+        "about-stat2": "Game projects & prototypes",
+        "about-stat3": "Core game genres",
+        "team-kicker": "Team Projects",
+        "team-title": "Collaborative Team Projects",
+        "team-desc": "Mobile game projects developed as part of a collaborative development team.",
+        "team-proj1-desc": "A color-sorting puzzle game where players arrange passengers onto the correct colored buses.",
+        "team-proj1-role": "<b>Role:</b> Developer",
+        "team-proj2-desc": "A soccer management and simulator game where players manage formations and compete in league tournaments.",
+        "team-proj2-role": "<b>Role:</b> Developer",
+        "btn-play": "Play",
+        "proj-kicker": "Featured Projects",
+        "proj-title": "Featured Mobile Games",
+        "proj-desc": "Selected mobile game projects developed as Client Developer.",
+        "proj1-desc": "A unique collection of games specifically designed to enjoy with friends on the same device or challenge artificial intelligence (AI) when playing alone.",
+        "proj1-role": "<b>Role:</b> Team Leader",
+        "proj1-pub": "<b>Published:</b> Google Play",
+        "proj2-desc": "A collection of casual, hyper-casual, and hybrid-casual 2D/3D games designed for players age 7+.",
+        "proj2-role": "<b>Role:</b> Sub Leader",
+        "proj2-pub": "<b>Published:</b> Google Play / App Store",
+        "btn-details": "View Details",
+        "skills-kicker": "Technical skills",
+        "skills-title": "Specialized skills for Unity game development",
+        "skills-desc": "A practical skill set covering gameplay, architecture, UI implementation, optimization and production workflow.",
+        "skill1-desc": "Build gameplay features, physics interactions, mobile UI and polished game loops in Unity.",
+        "skill2-title": "C# Programming",
+        "skill2-desc": "Write clean C# code with OOP, SOLID principles and reusable gameplay components.",
+        "skill3-title": "Design Patterns",
+        "skill3-desc": "Apply Singleton, Observer, State Machine and Object Pooling where they fit the project.",
+        "skill4-desc": "Implement enemy AI, state behavior and gameplay logic for responsive player experiences.",
+        "skill5-title": "Mobile Optimization",
+        "skill5-desc": "Use Unity Profiler, GC optimization and pooling techniques to improve performance.",
+        "skill6-title": "Git & Agile Workflow",
+        "skill6-desc": "Manage source code with Git, GitHub, SourceTree and task-based production planning.",
+        "exp-kicker": "Work Experience",
+        "exp-title": "Professional experience & selected work",
+        "exp-desc": "A focused overview of my Unity development experience, responsibilities, game genres and personal projects from my CV.",
+        "exp1-time": "2024 - Present",
+        "exp1-type": "Company Experience",
+        "exp-role-dev": "Unity Developer",
+        "exp-role-both": "Unity Developer, Game Designer",
+        "exp-type-personal": "Personal Project",
+        "exp1-desc": "Developed gameplay systems and mobile game features using Unity and C#, working closely with designers and artists to turn game ideas into playable, optimized products.",
+        "exp1-l1": "Built gameplay systems, player mechanics, enemy AI and in-game UI for mobile games.",
+        "exp1-l2": "Optimized performance with object pooling, Unity Profiler and mobile optimization workflows.",
+        "exp1-l3": "Maintained clean, scalable code following OOP, SOLID principles and practical design patterns.",
+        "exp1-l4": "Used Git version control and team collaboration workflow during production.",
+        "tag-puzzle": "Puzzle",
+        "tag-shooting": "Shooting",
+        "tag-strategy": "Strategy",
+        "link-apk-feat": "Featured APK",
+        "link-apk": "APK file",
+        "link-demo": "Gameplay Demo",
+        "exp2-desc": "A puzzle game inspired by classic block puzzle experiences. The gameplay focuses on strategic block placement instead of fast reactions.",
+        "exp2-l1": "Designed a fixed-grid puzzle loop where players complete rows or columns to clear space.",
+        "exp2-l2": "Implemented gameplay logic with Unity 2D, Unity UI, C# and Singleton Pattern.",
+        "exp3-desc": "A 2D platformer inspired by classic childhood games, reimagined with fresh mechanics and modern visual effects for a nostalgic but renewed experience.",
+        "exp3-l1": "Built core 2D platformer mechanics with Unity 2D, Animation System and Particle System.",
+        "exp3-l2": "Used Singleton Pattern, Object Pooling and Observer Pattern for gameplay architecture.",
+        "tag-platformer": "2D Platformer",
+        "tag-particles": "Particles",
+        "exp4-desc": "A flags quiz game where players identify national flags of 100 countries with progressively increasing difficulty.",
+        "exp4-l1": "Created quiz gameplay flow, answer validation and difficulty progression.",
+        "exp4-l2": "Implemented UI, animation and effects using Unity 2D, Animation System and Particle System.",
+        "tag-flagsquiz": "Flags Quiz",
+        "tag-animation": "Animation",
+        "contact-kicker": "Contact",
+        "contact-title": "Let's build your next Unity project",
+        "contact-desc": "Send me your project details, gameplay idea or optimization issue. I will review and respond as soon as possible.",
+        "contact-info-title": "Contact information",
+        "contact-info-desc": "Open to Unity freelance work, collaboration and game development opportunities.",
+        "contact-loc": "Cau Giay, Ha Noi, Vietnam",
+        "contact-form-title": "Send a message",
+        "form-name": "Full name",
+        "form-name-ph": "Your name",
+        "form-email-ph": "your@email.com",
+        "form-phone": "Phone number",
+        "form-phone-ph": "Your phone number",
+        "form-message": "Message",
+        "form-message-ph": "Tell me about your Unity project...",
+        "form-btn": "Send message",
+        "footer-rights": "All rights reserved.",
+        "form-sending": "Sending...",
+        "form-sent": "Message sent successfully!"
+      },
+      vi: {
+        "title": "Lê Đức Dương | Unity Developer Portfolio",
+        "description": "Portfolio cá nhân của Lê Đức Dương - Unity Developer chuyên thiết kế hệ thống gameplay, game di động, lập trình UI và tối ưu hiệu suất Unity.",
+        "nav-home": "Trang chủ",
+        "nav-about": "Giới thiệu",
+        "nav-team-projects": "Dự án nhóm",
+        "nav-projects": "Dự án",
+        "nav-skills": "Kỹ năng",
+        "nav-experience": "Kinh nghiệm",
+        "nav-contact": "Liên hệ",
+        "hero-float1": "Hệ thống gameplay",
+        "hero-float2-title": "Mã nguồn sạch",
+        "hero-eyebrow": "Sẵn sàng nhận các dự án Unity freelance",
+        "hero-title": "Lê Đức <span>Dương</span>",
+        "hero-text": "Unity Developer chuyên thiết kế hệ thống gameplay dễ bảo trì, tính năng game di động, lập trình UI, AI FSM và tối ưu hiệu năng để mang lại trải nghiệm mượt mà nhất.",
+        "hero-btn-exp": "Xem Kinh Nghiệm",
+        "hero-btn-contact": "Liên Hệ Tôi",
+        "hero-loc": "Cầu Giấy, Hà Nội",
+        "about-kicker": "Giới thiệu",
+        "about-title": "Unity Developer chuyển hóa ý tưởng gameplay thành các sản phẩm có thể chơi và mở rộng.",
+        "about-p1": "Tôi là một lập trình viên Unity có kinh nghiệm thực hành phát triển hệ thống gameplay, cơ chế chơi, AI của địch, giao diện mobile và quy trình tối ưu hóa hiệu suất.",
+        "about-p2": "Mục tiêu của tôi là hợp tác với các khách hàng và đội ngũ trong các dự án Unity đa dạng, cung cấp giải pháp game sạch và dễ bảo trì, đồng thời không ngừng cải thiện kỹ năng kỹ thuật để xây dựng mối quan hệ đối tác lâu dài, tin cậy.",
+        "about-l1": "Có kinh nghiệm với Unity 2D/3D, C#, lập trình hướng đối tượng (OOP), nguyên lý SOLID và các design pattern thông dụng.",
+        "about-l2": "Từng phát triển các thể loại game di động như giải đố (puzzle), bắn súng (shooting), chiến thuật (strategy) và đi ải 2D (platformer).",
+        "about-l3": "Làm việc tốt với Git, SourceTree, quy trình Agile và quy trình sản xuất theo đội nhóm.",
+        "about-stat1": "Năm kinh nghiệm Unity",
+        "about-stat2": "Dự án & bản mẫu thử",
+        "about-stat3": "Thể loại game chính",
+        "team-kicker": "Dự án nhóm",
+        "team-title": "Các dự án nhóm tiêu biểu",
+        "team-desc": "Các dự án game di động được phát triển với sự cộng tác cùng đội ngũ phát triển.",
+        "team-proj1-desc": "Trò chơi câu đố phân loại màu sắc nơi người chơi sắp xếp hành khách lên các xe buýt có màu tương ứng.",
+        "team-proj1-role": "<b>Vai trò:</b> Developer",
+        "team-proj2-desc": "Trò chơi mô phỏng và quản lý bóng đá nơi người chơi quản lý đội hình và thi đấu các giải đấu lớn.",
+        "team-proj2-role": "<b>Vai trò:</b> Developer",
+        "btn-play": "Chơi ngay",
+        "proj-kicker": "Dự án nổi bật",
+        "proj-title": "Game di động nổi bật",
+        "proj-desc": "Các dự án game di động được tuyển chọn phát triển với vai trò Client Developer.",
+        "proj1-desc": "Bộ sưu tập trò chơi độc đáo được thiết kế để chơi cùng bạn bè trên cùng thiết bị hoặc thách đấu trí tuệ nhân tạo (AI) khi chơi đơn.",
+        "proj1-role": "<b>Vai trò:</b> Trưởng nhóm",
+        "proj1-pub": "<b>Phát hành:</b> Google Play",
+        "proj2-desc": "Bộ sưu tập game casual, hyper-casual và hybrid-casual 2D/3D dành cho người chơi từ 7 tuổi trở lên.",
+        "proj2-role": "<b>Vai trò:</b> Sub Leader",
+        "proj2-pub": "<b>Phát hành:</b> Google Play / App Store",
+        "btn-details": "Xem Chi Tiết",
+        "skills-kicker": "Kỹ năng chuyên môn",
+        "skills-title": "Kỹ năng chuyên sâu cho lập trình game Unity",
+        "skills-desc": "Bộ kỹ năng thực tế bao gồm gameplay, kiến trúc game, lập trình giao diện, tối ưu hóa và quy trình sản xuất.",
+        "skill1-desc": "Xây dựng tính năng gameplay, tương tác vật lý, giao diện di động và vòng lặp game hoàn thiện trong Unity.",
+        "skill2-title": "Lập trình C#",
+        "skill2-desc": "Viết mã nguồn C# sạch với hướng đối tượng (OOP), các nguyên tắc SOLID và các thành phần gameplay tái sử dụng tốt.",
+        "skill3-title": "Mẫu thiết kế (Design Patterns)",
+        "skill3-desc": "Áp dụng Singleton, Observer, State Machine và Object Pooling linh hoạt, phù hợp với từng dự án.",
+        "skill4-desc": "Lập trình AI kẻ địch, hành vi trạng thái và logic trò chơi mang lại trải nghiệm mượt mà cho người chơi.",
+        "skill5-title": "Tối ưu hóa Mobile",
+        "skill5-desc": "Sử dụng Unity Profiler, tối ưu hóa dọn rác (GC) và các kỹ thuật pooling để cải thiện hiệu năng trò chơi.",
+        "skill6-title": "Git & Quy trình Agile",
+        "skill6-desc": "Quản lý mã nguồn với Git, GitHub, SourceTree và lập kế hoạch sản xuất theo công việc hiệu quả.",
+        "exp-kicker": "Kinh nghiệm làm việc",
+        "exp-title": "Kinh nghiệm thực tế & các công việc tiêu biểu",
+        "exp-desc": "Tổng quan tập trung về kinh nghiệm phát triển Unity, trách nhiệm công việc, thể loại game và dự án cá nhân được chọn từ CV.",
+        "exp1-time": "2024 - Hiện tại",
+        "exp1-type": "Kinh nghiệm công ty",
+        "exp-role-dev": "Nhà phát triển Unity",
+        "exp-role-both": "Lập trình viên Unity, Thiết kế Game",
+        "exp-type-personal": "Dự án cá nhân",
+        "exp1-desc": "Phát triển hệ thống gameplay và các tính năng game mobile bằng Unity và C#, làm việc chặt chẽ với các designer và artist để biến ý tưởng game thành sản phẩm chơi được và tối ưu hóa tốt.",
+        "exp1-l1": "Xây dựng hệ thống gameplay, cơ chế điều khiển, AI của địch và giao diện UI trong game cho game di động.",
+        "exp1-l2": "Tối ưu hiệu suất bằng object pooling, công cụ Unity Profiler và quy trình tối ưu hóa thiết bị di động.",
+        "exp1-l3": "Duy trì mã nguồn sạch, có tính mở rộng cao theo OOP, nguyên lý SOLID và các mẫu thiết kế thực tế.",
+        "exp1-l4": "Sử dụng Git để quản lý mã nguồn và quy trình làm việc nhóm trong quá trình sản xuất game.",
+        "tag-puzzle": "Giải đố",
+        "tag-shooting": "Bắn súng",
+        "tag-strategy": "Chiến thuật",
+        "link-apk-feat": "Bản APK tiêu biểu",
+        "link-apk": "File APK",
+        "link-demo": "Video Demo Gameplay",
+        "exp2-desc": "Game xếp hình puzzle lấy cảm hứng từ trải nghiệm block puzzle cổ điển. Gameplay tập trung vào việc đặt khối chiến thuật thay vì phản xạ nhanh.",
+        "exp2-l1": "Thiết kế vòng lặp câu đố lưới cố định, nơi người chơi hoàn thành các hàng/cột để ăn điểm và dọn chỗ trống.",
+        "exp2-l2": "Hiện thực hóa logic gameplay bằng Unity 2D, Unity UI, C# và mẫu thiết kế Singleton.",
+        "exp3-desc": "Game đi ải 2D platformer lấy cảm hứng từ trò chơi cổ điển tuổi thơ, làm mới lại bằng các cơ chế độc đáo và hiệu ứng đồ họa hiện đại.",
+        "exp3-l1": "Xây dựng cơ chế platformer 2D cốt lõi với Unity 2D, hệ thống Animation và hệ thống Particle.",
+        "exp3-l2": "Áp dụng Singleton Pattern, Object Pooling và Observer Pattern cho kiến trúc gameplay.",
+        "tag-platformer": "Đi ải 2D",
+        "tag-particles": "Hiệu ứng hạt",
+        "exp4-desc": "Game trắc nghiệm đoán cờ quốc gia, nơi người chơi xác định quốc kỳ của 100 quốc gia khác nhau với độ khó tăng dần.",
+        "exp4-l1": "Thiết kế luồng chơi câu đố, kiểm tra đáp án đúng sai và cấp độ tiến trình độ khó.",
+        "exp4-l2": "Hiện thực hóa UI, hoạt ảnh và hiệu ứng bằng Unity 2D, hệ thống Animation và hệ thống Particle.",
+        "tag-flagsquiz": "Đoán quốc kỳ",
+        "tag-animation": "Hoạt họa",
+        "contact-kicker": "Liên hệ",
+        "contact-title": "Cùng hợp tác phát triển dự án Unity của bạn",
+        "contact-desc": "Gửi thông tin chi tiết dự án, ý tưởng game hoặc vấn đề tối ưu hóa của bạn. Tôi sẽ xem xét và phản hồi sớm nhất.",
+        "contact-info-title": "Thông tin liên hệ",
+        "contact-info-desc": "Sẵn sàng nhận dự án freelance Unity, hợp tác nhóm và các cơ hội làm game.",
+        "contact-loc": "Cầu Giấy, Hà Nội, Việt Nam",
+        "contact-form-title": "Gửi lời nhắn",
+        "form-name": "Họ và tên",
+        "form-name-ph": "Tên của bạn",
+        "form-email-ph": "email@cua-ban.com",
+        "form-phone": "Số điện thoại",
+        "form-phone-ph": "Số điện thoại của bạn",
+        "form-message": "Lời nhắn",
+        "form-message-ph": "Hãy viết gì đó về dự án Unity của bạn...",
+        "form-btn": "Gửi lời nhắn",
+        "footer-rights": "Bảo lưu mọi quyền.",
+        "form-sending": "Đang gửi...",
+        "form-sent": "Gửi tin nhắn thành công!"
+      }
+    };
+
+    const flagEN = `<svg viewBox="0 0 50 30" width="20" height="12"><rect width="50" height="30" fill="#012169"/><path d="M0,0 L50,30 M0,30 L50,0" stroke="#fff" stroke-width="6"/><path d="M0,0 L50,30 M0,30 L50,0" stroke="#c8102e" stroke-width="2"/><path d="M25,0 L25,30 M0,15 L50,15" stroke="#fff" stroke-width="10"/><path d="M25,0 L25,30 M0,15 L50,15" stroke="#c8102e" stroke-width="6"/></svg>`;
+    const flagVN = `<svg viewBox="0 0 900 600" width="20" height="14"><rect width="900" height="600" fill="#da251d"/><polygon points="450,150 488,268 612,268 512,341 550,459 450,386 350,459 388,341 288,268 412,268" fill="#ffff00"/></svg>`;
+
+    function setLanguage(lang) {
+      localStorage.setItem('lang', lang);
+      document.documentElement.lang = lang;
+
+      // Translate all data-translate elements
+      document.querySelectorAll('[data-translate]').forEach(el => {
+        const key = el.getAttribute('data-translate');
+        if (translations[lang] && translations[lang][key] !== undefined) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+
+      // Translate inputs placeholders
+      document.querySelectorAll('[data-translate-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-translate-placeholder');
+        if (translations[lang] && translations[lang][key] !== undefined) {
+          el.placeholder = translations[lang][key];
+        }
+      });
+
+      // Update document title and description meta
+      if (translations[lang] && translations[lang]['title']) {
+        document.title = translations[lang]['title'];
+      }
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc && translations[lang] && translations[lang]['description']) {
+        metaDesc.setAttribute('content', translations[lang]['description']);
+      }
+
+      // Update lang toggle button flag and text to show alternative language
+      const langFlag = document.getElementById('langFlag');
+      const langText = document.getElementById('langText');
+      if (lang === 'en') {
+        langFlag.innerHTML = flagVN;
+        langText.textContent = 'VI';
+      } else {
+        langFlag.innerHTML = flagEN;
+        langText.textContent = 'EN';
+      }
+    }
+
+    const langToggle = document.getElementById('langToggle');
+    langToggle.addEventListener('click', () => {
+      const currentLang = localStorage.getItem('lang') || 'en';
+      const nextLang = currentLang === 'en' ? 'vi' : 'en';
+      setLanguage(nextLang);
+    });
+
+    // Initialize Language
+    const initialLang = localStorage.getItem('lang') || (navigator.language && navigator.language.startsWith('vi') ? 'vi' : 'en');
+    setLanguage(initialLang);
+
+    /* =========================
+       4. Reveal animation khi cuộn
+       ========================= */
+    const revealItems = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    revealItems.forEach(item => revealObserver.observe(item));
+
+    /* =========================
+       5. Counter animation cho phần About
+       ========================= */
+    const counters = document.querySelectorAll('.counter');
+    let counterStarted = false;
+
+    function animateCounter(counter) {
+      const target = Number(counter.dataset.target);
+      const duration = 1300;
+      const startTime = performance.now();
+
+      function update(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const value = Math.floor(progress * target);
+        counter.textContent = value;
+
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          counter.textContent = target;
+        }
+      }
+
+      requestAnimationFrame(update);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      if (entries.some(entry => entry.isIntersecting) && !counterStarted) {
+        counterStarted = true;
+        counters.forEach(animateCounter);
+        counterObserver.disconnect();
+      }
+    }, { threshold: 0.4 });
+
+    const aboutSection = document.getElementById('about');
+    counterObserver.observe(aboutSection);
+
+    /* =========================
+       6. Form demo: chưa kết nối backend
+       ========================= */
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const currentLang = localStorage.getItem('lang') || 'en';
+      formStatus.textContent = translations[currentLang]['form-sending'];
+
+      setTimeout(() => {
+        formStatus.textContent = translations[currentLang]['form-sent'];
+        contactForm.reset();
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
