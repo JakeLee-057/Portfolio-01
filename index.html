@@ -756,6 +756,9 @@
     }
 
     .project-card {
+      display: block;
+      color: inherit;
+      text-decoration: none;
       overflow: hidden;
       border-radius: var(--radius);
       background: var(--surface);
@@ -905,6 +908,12 @@
       grid-template-columns: repeat(2, 1fr);
       max-width: 820px;
       margin: 0 auto;
+    }
+
+    @media (min-width: 641px) {
+      .project-card.horizontal {
+        grid-column: span 2;
+      }
     }
 
 
@@ -1445,7 +1454,31 @@
         </div>
 
         <div class="projects-grid team-projects-grid">
-          <article class="project-card reveal">
+          <a class="project-card reveal horizontal" href="https://dream-makers.itch.io/awp-dai-viet" target="_blank" rel="noopener">
+            <div class="project-thumb team-media">
+              <img src="sinper-elite.png" alt="AWP Đại Việt" />
+              <div class="project-overlay"><i class="fa-solid fa-play"></i></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <h3>AWP Đại Việt</h3>
+                <span class="platform"><i class="fa-brands fa-unity"></i> Unity</span>
+              </div>
+              <p data-translate="team-proj1-desc">AWP Dai Viet: Ghost of Bach Dang tactical sniping game - execute tactical sniping and assassination missions.</p>
+              <div class="project-meta">
+                <span data-translate="team-proj1-role"><b>Role:</b> Developer</span>
+              </div>
+              <div class="tags">
+                <span class="tag">Unity</span>
+                <span class="tag">Itch.io</span>
+              </div>
+              <div class="btn btn-ghost">
+                <i class="fa-solid fa-play"></i> <span data-translate="btn-play">Play</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="project-card reveal" href="https://dream-makers.itch.io/bus-sort" target="_blank" rel="noopener">
             <div class="project-thumb team-media">
               <img src="bus-sort.png" alt="Bus Sort" />
               <div class="project-overlay"><i class="fa-solid fa-play"></i></div>
@@ -1455,21 +1488,21 @@
                 <h3>Bus Sort</h3>
                 <span class="platform"><i class="fa-brands fa-unity"></i> Unity</span>
               </div>
-              <p data-translate="team-proj1-desc">A color-sorting puzzle game where players arrange passengers onto the correct colored buses.</p>
+              <p data-translate="team-proj2-desc">A color-sorting puzzle game where players arrange passengers onto the correct colored buses.</p>
               <div class="project-meta">
-                <span data-translate="team-proj1-role"><b>Role:</b> Developer</span>
+                <span data-translate="team-proj2-role"><b>Role:</b> Developer</span>
               </div>
               <div class="tags">
                 <span class="tag">Unity</span>
                 <span class="tag">Itch.io</span>
               </div>
-              <a class="btn btn-ghost" href="https://dream-makers.itch.io/bus-sort" target="_blank" rel="noopener">
+              <div class="btn btn-ghost">
                 <i class="fa-solid fa-play"></i> <span data-translate="btn-play">Play</span>
-              </a>
+              </div>
             </div>
-          </article>
+          </a>
 
-          <article class="project-card reveal">
+          <a class="project-card reveal" href="https://dream-makers.itch.io/super-league" target="_blank" rel="noopener">
             <div class="project-thumb team-media">
               <img src="super-league.png" alt="Super League" />
               <div class="project-overlay"><i class="fa-solid fa-play"></i></div>
@@ -1479,19 +1512,43 @@
                 <h3>Super League</h3>
                 <span class="platform"><i class="fa-brands fa-unity"></i> Unity</span>
               </div>
-              <p data-translate="team-proj2-desc">A soccer management and simulator game where players manage formations and compete in league tournaments.</p>
+              <p data-translate="team-proj3-desc">A soccer management and simulator game where players manage formations and compete in league tournaments.</p>
               <div class="project-meta">
-                <span data-translate="team-proj2-role"><b>Role:</b> Developer</span>
+                <span data-translate="team-proj3-role"><b>Role:</b> Developer</span>
               </div>
               <div class="tags">
                 <span class="tag">Unity</span>
                 <span class="tag">Itch.io</span>
               </div>
-              <a class="btn btn-ghost" href="https://dream-makers.itch.io/super-league" target="_blank" rel="noopener">
+              <div class="btn btn-ghost">
                 <i class="fa-solid fa-play"></i> <span data-translate="btn-play">Play</span>
-              </a>
+              </div>
             </div>
-          </article>
+          </a>
+
+          <a class="project-card reveal horizontal" href="https://dream-makers.itch.io/flush-again" target="_blank" rel="noopener">
+            <div class="project-thumb team-media">
+              <img src="flushagain.png" alt="Flush Again" />
+              <div class="project-overlay"><i class="fa-solid fa-play"></i></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <h3>Flush Again</h3>
+                <span class="platform"><i class="fa-brands fa-unity"></i> Unity</span>
+              </div>
+              <p data-translate="team-proj4-desc">Flush Again fun puzzle game.</p>
+              <div class="project-meta">
+                <span data-translate="team-proj4-role"><b>Role:</b> Developer</span>
+              </div>
+              <div class="tags">
+                <span class="tag">Unity</span>
+                <span class="tag">Itch.io</span>
+              </div>
+              <div class="btn btn-ghost">
+                <i class="fa-solid fa-play"></i> <span data-translate="btn-play">Play</span>
+              </div>
+            </div>
+          </a>
         </div>
       </div>
     </section>
@@ -1871,10 +1928,14 @@
         "team-kicker": "Team Projects",
         "team-title": "Collaborative Team Projects",
         "team-desc": "Mobile game projects developed as part of a collaborative development team.",
-        "team-proj1-desc": "A color-sorting puzzle game where players arrange passengers onto the correct colored buses.",
+        "team-proj1-desc": "AWP Dai Viet: Ghost of Bach Dang tactical sniping game - execute tactical sniping and assassination missions.",
         "team-proj1-role": "<b>Role:</b> Developer",
-        "team-proj2-desc": "A soccer management and simulator game where players manage formations and compete in league tournaments.",
+        "team-proj2-desc": "A color-sorting puzzle game where players arrange passengers onto the correct colored buses.",
         "team-proj2-role": "<b>Role:</b> Developer",
+        "team-proj3-desc": "A soccer management and simulator game where players manage formations and compete in league tournaments.",
+        "team-proj3-role": "<b>Role:</b> Developer",
+        "team-proj4-desc": "Flush Again fun puzzle game.",
+        "team-proj4-role": "<b>Role:</b> Developer",
         "btn-play": "Play",
         "proj-kicker": "Featured Projects",
         "proj-title": "Featured Mobile Games",
@@ -1981,10 +2042,14 @@
         "team-kicker": "Dự án nhóm",
         "team-title": "Các dự án nhóm tiêu biểu",
         "team-desc": "Các dự án game di động được phát triển với sự cộng tác cùng đội ngũ phát triển.",
-        "team-proj1-desc": "Trò chơi câu đố phân loại màu sắc nơi người chơi sắp xếp hành khách lên các xe buýt có màu tương ứng.",
+        "team-proj1-desc": "Game bắn súng bắn tỉa AWP Đại Việt: Bóng Ma Bạch Đằng — thực hiện các nhiệm vụ ám sát và bắn tỉa chiến thuật.",
         "team-proj1-role": "<b>Vai trò:</b> Developer",
-        "team-proj2-desc": "Trò chơi mô phỏng và quản lý bóng đá nơi người chơi quản lý đội hình và thi đấu các giải đấu lớn.",
+        "team-proj2-desc": "Trò chơi câu đố phân loại màu sắc nơi người chơi sắp xếp hành khách lên các xe buýt có màu tương ứng.",
         "team-proj2-role": "<b>Vai trò:</b> Developer",
+        "team-proj3-desc": "Trò chơi mô phỏng và quản lý bóng đá nơi người chơi quản lý đội hình và thi đấu các giải đấu lớn.",
+        "team-proj3-role": "<b>Vai trò:</b> Developer",
+        "team-proj4-desc": "Game trí tuệ vui nhộn Flush Again.",
+        "team-proj4-role": "<b>Vai trò:</b> Developer",
         "btn-play": "Chơi ngay",
         "proj-kicker": "Dự án nổi bật",
         "proj-title": "Game di động nổi bật",
